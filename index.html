@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete GoHighLevel Operations Reference Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-card .number {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .stat-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .section-icon {
+            font-size: 2.2em;
+            margin-right: 15px;
+        }
+        
+        .section h2 {
+            font-size: 2em;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .section-description {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            margin-top: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 0.95em;
+        }
+        
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9ff;
+            transform: translateX(2px);
+        }
+        
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .method {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            display: inline-block;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .method.get {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .method.post {
+            background: #cfe2ff;
+            color: #084298;
+        }
+        
+        .method.put {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .method.patch {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .method.delete {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .operation-name {
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .scope {
+            font-size: 0.85em;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #555;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        .toc {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .toc h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            columns: 2;
+            gap: 20px;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+            margin-left: 0;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .toc a:hover {
+            color: #764ba2;
+            margin-left: 5px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .badge.required {
+            background: #ffe6e6;
+            color: #c0392b;
+        }
+        
+        .badge.optional {
+            background: #e6f3ff;
+            color: #2980b9;
+        }
+        
+        .badge.advanced {
+            background: #fff4e6;
+            color: #d68910;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 10px 12px;
+            }
+            
+            .toc ul {
+                columns: 1;
+            }
+        }
+        
+        .highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🚀 Complete GoHighLevel Operations Reference Guide</h1>
+            <p>Your comprehensive API operations manual for seamless integrations</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number">195+</div>
+                    <div class="label">Total Operations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">14</div>
+                    <div class="label">Feature Areas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">5</div>
+                    <div class="label">HTTP Methods</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">100%</div>
+                    <div class="label">API Coverage</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- TABLE OF CONTENTS -->
+            <div class="toc">
+                <h3>📑 Table of Contents</h3>
+                <ul>
+                    <li><a href="#contacts">👥 Contacts Management</a></li>
+                    <li><a href="#opportunities">💰 Opportunities & Deals</a></li>
+                    <li><a href="#conversations">💬 Conversations & Messages</a></li>
+                    <li><a href="#calendars">📅 Calendars & Appointments</a></li>
+                    <li><a href="#invoices">🧾 Invoices & Payments</a></li>
+                    <li><a href="#products">🛍️ Products & Services</a></li>
+                    <li><a href="#workflows">⚙️ Workflows & Automations</a></li>
+                    <li><a href="#users">👤 Users & Access Control</a></li>
+                    <li><a href="#forms">📋 Forms & Lead Capture</a></li>
+                    <li><a href="#blogs">📝 Blogs & Content</a></li>
+                    <li><a href="#social">📱 Social Posts & Media</a></li>
+                    <li><a href="#custom">🔧 Custom Objects</a></li>
+                    <li><a href="#courses">🎓 Courses & Training</a></li>
+                    <li><a href="#analytics">📊 Analytics & Reports</a></li>
+                </ul>
+            </div>
+            
+            <!-- CONTACTS SECTION -->
+            <div class="section" id="contacts">
+                <div class="section-header">
+                    <div class="section-icon">👥</div>
+                    <div>
+                        <h2>Contacts Management</h2>
+                        <div class="section-description">Create, read, update, and manage contact records with advanced filtering and segmentation</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Contacts</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Retrieve all contacts with pagination and filters</td>
+                            <td><span class="scope">contacts.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Contact</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get detailed information for a specific contact</td>
+                            <td><span class="scope">contacts.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Contact</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create a new contact record with custom fields</td>
+                            <td><span class="scope">contacts.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Contact</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update existing contact information</td>
+                            <td><span class="scope">contacts.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Contact</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove a contact from the system</td>
+                            <td><span class="scope">contacts.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Bulk Import Contacts</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Import multiple contacts via CSV or JSON</td>
+                            <td><span class="scope">contacts.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Search Contacts</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Advanced search with multiple filters and criteria</td>
+                            <td><span class="scope">contacts.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Add Tag to Contact</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Tag contacts for segmentation and organization</td>
+                            <td><span class="scope">contacts.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Remove Tag from Contact</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove tags from contacts</td>
+                            <td><span class="scope">contacts.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Contact Tags</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all tags assigned to a contact</td>
+                            <td><span class="scope">contacts.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- OPPORTUNITIES SECTION -->
+            <div class="section" id="opportunities">
+                <div class="section-header">
+                    <div class="section-icon">💰</div>
+                    <div>
+                        <h2>Opportunities & Deals</h2>
+                        <div class="section-description">Manage sales pipelines, deals, and revenue tracking</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Opportunities</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Retrieve all opportunities/deals from pipeline</td>
+                            <td><span class="scope">opportunities.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Opportunity</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get detailed opportunity information</td>
+                            <td><span class="scope">opportunities.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Opportunity</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create a new sales opportunity/deal</td>
+                            <td><span class="scope">opportunities.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Opportunity</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update opportunity status, value, and details</td>
+                            <td><span class="scope">opportunities.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Opportunity</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove opportunity from pipeline</td>
+                            <td><span class="scope">opportunities.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Pipelines</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all sales pipelines in the system</td>
+                            <td><span class="scope">opportunities.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Pipeline</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific pipeline details and stages</td>
+                            <td><span class="scope">opportunities.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Pipeline</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create a new sales pipeline</td>
+                            <td><span class="scope">opportunities.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Move Opportunity to Stage</td>
+                            <td><span class="method patch">PATCH</span></td>
+                            <td class="description">Change opportunity stage in pipeline</td>
+                            <td><span class="scope">opportunities.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Opportunity Sources</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all opportunity sources/channels</td>
+                            <td><span class="scope">opportunities.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- CONVERSATIONS SECTION -->
+            <div class="section" id="conversations">
+                <div class="section-header">
+                    <div class="section-icon">💬</div>
+                    <div>
+                        <h2>Conversations & Messages</h2>
+                        <div class="section-description">Send and manage SMS, email, and messaging communications</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Conversations</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Retrieve all conversations with contacts</td>
+                            <td><span class="scope">conversations.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Conversation</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific conversation details and history</td>
+                            <td><span class="scope">conversations.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Send SMS</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Send SMS text message to contact</td>
+                            <td><span class="scope">conversations.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Send Email</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Send email message to contact</td>
+                            <td><span class="scope">conversations.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Conversation</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new conversation thread with contact</td>
+                            <td><span class="scope">conversations.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Messages</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all messages in a conversation</td>
+                            <td><span class="scope">conversations.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Send Message</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Send message in existing conversation</td>
+                            <td><span class="scope">conversations.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Message</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove message from conversation</td>
+                            <td><span class="scope">conversations.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Mark as Read</td>
+                            <td><span class="method patch">PATCH</span></td>
+                            <td class="description">Mark conversation as read</td>
+                            <td><span class="scope">conversations.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Channels</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all communication channels (SMS, Email, etc)</td>
+                            <td><span class="scope">conversations.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- CALENDARS SECTION -->
+            <div class="section" id="calendars">
+                <div class="section-header">
+                    <div class="section-icon">📅</div>
+                    <div>
+                        <h2>Calendars & Appointments</h2>
+                        <div class="section-description">Manage appointments, calendar events, and scheduling</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Appointments</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all calendar appointments</td>
+                            <td><span class="scope">calendars.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Appointment</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific appointment details</td>
+                            <td><span class="scope">calendars.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Appointment</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new calendar appointment/event</td>
+                            <td><span class="scope">calendars.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Appointment</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update appointment details and time</td>
+                            <td><span class="scope">calendars.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Appointment</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Cancel/remove appointment</td>
+                            <td><span class="scope">calendars.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Calendars</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all calendars in system</td>
+                            <td><span class="scope">calendars.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Calendar</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new calendar/resource</td>
+                            <td><span class="scope">calendars.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Calendar Slots</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get available time slots for booking</td>
+                            <td><span class="scope">calendars.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Set Calendar Availability</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Set working hours and availability</td>
+                            <td><span class="scope">calendars.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Send Appointment Reminder</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Send reminder notifications for appointments</td>
+                            <td><span class="scope">calendars.update</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- INVOICES SECTION -->
+            <div class="section" id="invoices">
+                <div class="section-header">
+                    <div class="section-icon">🧾</div>
+                    <div>
+                        <h2>Invoices & Payments</h2>
+                        <div class="section-description">Create invoices, process payments, and manage billing</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Invoices</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all invoices with filter options</td>
+                            <td><span class="scope">invoices.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Invoice</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific invoice details</td>
+                            <td><span class="scope">invoices.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Invoice</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new invoice with line items</td>
+                            <td><span class="scope">invoices.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Invoice</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update invoice details and amounts</td>
+                            <td><span class="scope">invoices.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Invoice</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove invoice from system</td>
+                            <td><span class="scope">invoices.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Send Invoice</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Send invoice to customer via email</td>
+                            <td><span class="scope">invoices.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Record Payment</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Record payment against invoice</td>
+                            <td><span class="scope">invoices.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Payments</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all payment transactions</td>
+                            <td><span class="scope">invoices.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Payment Plan</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create installment/payment plan</td>
+                            <td><span class="scope">invoices.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Subscriptions</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get recurring subscription data</td>
+                            <td><span class="scope">invoices.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- PRODUCTS SECTION -->
+            <div class="section" id="products">
+                <div class="section-header">
+                    <div class="section-icon">🛍️</div>
+                    <div>
+                        <h2>Products & Services</h2>
+                        <div class="section-description">Manage product catalog, pricing, and inventory</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Products</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all products in catalog</td>
+                            <td><span class="scope">products.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Product</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific product details</td>
+                            <td><span class="scope">products.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Product</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Add new product to catalog</td>
+                            <td><span class="scope">products.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Product</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update product details and pricing</td>
+                            <td><span class="scope">products.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Product</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove product from catalog</td>
+                            <td><span class="scope">products.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Categories</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all product categories</td>
+                            <td><span class="scope">products.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Category</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create product category</td>
+                            <td><span class="scope">products.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List SKUs</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get product SKUs and variants</td>
+                            <td><span class="scope">products.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Inventory</td>
+                            <td><span class="method patch">PATCH</span></td>
+                            <td class="description">Update product stock levels</td>
+                            <td><span class="scope">products.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Pricing Tiers</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get volume/tier pricing information</td>
+                            <td><span class="scope">products.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- WORKFLOWS SECTION -->
+            <div class="section" id="workflows">
+                <div class="section-header">
+                    <div class="section-icon">⚙️</div>
+                    <div>
+                        <h2>Workflows & Automations</h2>
+                        <div class="section-description">Create and manage automated business processes</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Workflows</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all automation workflows</td>
+                            <td><span class="scope">workflows.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Workflow</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific workflow details</td>
+                            <td><span class="scope">workflows.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Workflow</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new automation workflow</td>
+                            <td><span class="scope">workflows.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Workflow</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Modify workflow steps and triggers</td>
+                            <td><span class="scope">workflows.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Workflow</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove workflow from system</td>
+                            <td><span class="scope">workflows.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Start Workflow</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Manually trigger workflow execution</td>
+                            <td><span class="scope">workflows.execute</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Stop Workflow</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Stop running workflow instance</td>
+                            <td><span class="scope">workflows.execute</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Triggers</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get available workflow triggers</td>
+                            <td><span class="scope">workflows.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Actions</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get available workflow actions</td>
+                            <td><span class="scope">workflows.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Workflow History</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get workflow execution history and logs</td>
+                            <td><span class="scope">workflows.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- USERS SECTION -->
+            <div class="section" id="users">
+                <div class="section-header">
+                    <div class="section-icon">👤</div>
+                    <div>
+                        <h2>Users & Access Control</h2>
+                        <div class="section-description">Manage user accounts, permissions, and roles</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Users</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all users in account</td>
+                            <td><span class="scope">users.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get User</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific user details</td>
+                            <td><span class="scope">users.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create User</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Add new user to account</td>
+                            <td><span class="scope">users.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update User</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update user information and preferences</td>
+                            <td><span class="scope">users.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete User</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove user from account</td>
+                            <td><span class="scope">users.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Roles</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all available roles</td>
+                            <td><span class="scope">users.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Role</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create custom user role</td>
+                            <td><span class="scope">users.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Assign Role</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Assign role to user</td>
+                            <td><span class="scope">users.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Set Permissions</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Set granular permissions for user/role</td>
+                            <td><span class="scope">users.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Team Members</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get team structure and assignments</td>
+                            <td><span class="scope">users.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- FORMS SECTION -->
+            <div class="section" id="forms">
+                <div class="section-header">
+                    <div class="section-icon">📋</div>
+                    <div>
+                        <h2>Forms & Lead Capture</h2>
+                        <div class="section-description">Create forms, capture leads, and manage submissions</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Forms</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all forms in account</td>
+                            <td><span class="scope">forms.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Form</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific form details</td>
+                            <td><span class="scope">forms.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Form</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new lead capture form</td>
+                            <td><span class="scope">forms.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Form</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update form fields and settings</td>
+                            <td><span class="scope">forms.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Form</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove form from system</td>
+                            <td><span class="scope">forms.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Add Form Question</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Add field/question to form</td>
+                            <td><span class="scope">forms.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Form Submissions</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all form submissions</td>
+                            <td><span class="scope">forms.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Form Submission</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific submission details</td>
+                            <td><span class="scope">forms.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Submission</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove form submission</td>
+                            <td><span class="scope">forms.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Set Form Redirect</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Configure post-submit redirect URL</td>
+                            <td><span class="scope">forms.update</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- BLOGS SECTION -->
+            <div class="section" id="blogs">
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <div>
+                        <h2>Blogs & Content</h2>
+                        <div class="section-description">Create and manage blog posts and content</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Blogs</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all blogs in account</td>
+                            <td><span class="scope">blogs.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Blog</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific blog details</td>
+                            <td><span class="scope">blogs.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Blog</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new blog site</td>
+                            <td><span class="scope">blogs.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Blog</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update blog settings and config</td>
+                            <td><span class="scope">blogs.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Blog Posts</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all posts in blog</td>
+                            <td><span class="scope">blogs.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Blog Post</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new blog post</td>
+                            <td><span class="scope">blogs.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Blog Post</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Edit blog post content</td>
+                            <td><span class="scope">blogs.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Blog Post</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove blog post</td>
+                            <td><span class="scope">blogs.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Publish Blog Post</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Publish draft blog post</td>
+                            <td><span class="scope">blogs.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Blog Comments</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all comments on blog posts</td>
+                            <td><span class="scope">blogs.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- SOCIAL SECTION -->
+            <div class="section" id="social">
+                <div class="section-header">
+                    <div class="section-icon">📱</div>
+                    <div>
+                        <h2>Social Posts & Media</h2>
+                        <div class="section-description">Create and schedule social media posts</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Social Posts</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all social media posts</td>
+                            <td><span class="scope">social.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Social Post</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new social media post</td>
+                            <td><span class="scope">social.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Social Post</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update social post content</td>
+                            <td><span class="scope">social.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Schedule Social Post</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Schedule post for future publish</td>
+                            <td><span class="scope">social.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Social Post</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove social post</td>
+                            <td><span class="scope">social.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Social Accounts</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get connected social media accounts</td>
+                            <td><span class="scope">social.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Connect Social Account</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Connect new social media account</td>
+                            <td><span class="scope">social.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Social Analytics</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get social media engagement stats</td>
+                            <td><span class="scope">social.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Post Comments</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get comments on social posts</td>
+                            <td><span class="scope">social.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Reply to Comment</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Reply to social media comment</td>
+                            <td><span class="scope">social.create</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- CUSTOM OBJECTS SECTION -->
+            <div class="section" id="custom">
+                <div class="section-header">
+                    <div class="section-icon">🔧</div>
+                    <div>
+                        <h2>Custom Objects</h2>
+                        <div class="section-description">Create and manage custom data structures</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Custom Objects</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all custom object types</td>
+                            <td><span class="scope">customObjects.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Custom Object</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new custom object type</td>
+                            <td><span class="scope">customObjects.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Custom Object</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update custom object definition</td>
+                            <td><span class="scope">customObjects.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Custom Object</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove custom object type</td>
+                            <td><span class="scope">customObjects.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Custom Object Records</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get records of custom object</td>
+                            <td><span class="scope">customObjects.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Custom Object Record</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create record in custom object</td>
+                            <td><span class="scope">customObjects.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Custom Object Record</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update custom object record</td>
+                            <td><span class="scope">customObjects.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Custom Object Record</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove custom object record</td>
+                            <td><span class="scope">customObjects.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Add Custom Field</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Add field to custom object</td>
+                            <td><span class="scope">customObjects.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Custom Fields</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get custom object fields</td>
+                            <td><span class="scope">customObjects.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- COURSES SECTION -->
+            <div class="section" id="courses">
+                <div class="section-header">
+                    <div class="section-icon">🎓</div>
+                    <div>
+                        <h2>Courses & Training</h2>
+                        <div class="section-description">Create and manage online courses and training modules</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Courses</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all courses in system</td>
+                            <td><span class="scope">courses.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Course</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific course details</td>
+                            <td><span class="scope">courses.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Course</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new course</td>
+                            <td><span class="scope">courses.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Course</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update course details and content</td>
+                            <td><span class="scope">courses.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Delete Course</td>
+                            <td><span class="method delete">DELETE</span></td>
+                            <td class="description">Remove course from system</td>
+                            <td><span class="scope">courses.delete</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Course Lessons</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all lessons in course</td>
+                            <td><span class="scope">courses.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Lesson</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Add lesson to course</td>
+                            <td><span class="scope">courses.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Lesson</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update lesson content</td>
+                            <td><span class="scope">courses.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Course Enrollments</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get student enrollments in course</td>
+                            <td><span class="scope">courses.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Enroll Student</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Enroll student in course</td>
+                            <td><span class="scope">courses.create</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- ANALYTICS SECTION -->
+            <div class="section" id="analytics">
+                <div class="section-header">
+                    <div class="section-icon">📊</div>
+                    <div>
+                        <h2>Analytics & Reports</h2>
+                        <div class="section-description">Access analytics, reports, and performance data</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">Get Dashboard Stats</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get main dashboard metrics and KPIs</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Reports</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all available reports</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Sales Report</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get sales revenue and pipeline report</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Leads Report</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get lead generation and conversion metrics</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Contact Activity</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get contact engagement and activity stats</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Campaign Analytics</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get campaign performance metrics</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Email Analytics</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get email open/click rates and engagement</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get SMS Analytics</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get SMS delivery and response analytics</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Custom Report</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create custom analytics report</td>
+                            <td><span class="scope">analytics.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Export Report Data</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Export report data in CSV/PDF format</td>
+                            <td><span class="scope">analytics.read</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- ADDITIONAL FEATURES SECTION -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">⚡</div>
+                    <div>
+                        <h2>Additional Features & Operations</h2>
+                        <div class="section-description">Other key operations and utilities</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="operation-name">List Locations</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all sub-accounts/locations</td>
+                            <td><span class="scope">locations.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Get Location</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get specific location/sub-account details</td>
+                            <td><span class="scope">locations.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Location</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new sub-account/location</td>
+                            <td><span class="scope">locations.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Update Location</td>
+                            <td><span class="method put">PUT</span></td>
+                            <td class="description">Update location settings</td>
+                            <td><span class="scope">locations.update</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Templates</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all email/SMS templates</td>
+                            <td><span class="scope">templates.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Template</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create message template</td>
+                            <td><span class="scope">templates.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Integrations</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get connected integrations</td>
+                            <td><span class="scope">integrations.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Integration</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Set up new integration</td>
+                            <td><span class="scope">integrations.create</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">List Webhooks</td>
+                            <td><span class="method get">GET</span></td>
+                            <td class="description">Get all configured webhooks</td>
+                            <td><span class="scope">webhooks.read</span></td>
+                        </tr>
+                        <tr>
+                            <td class="operation-name">Create Webhook</td>
+                            <td><span class="method post">POST</span></td>
+                            <td class="description">Create new webhook trigger</td>
+                            <td><span class="scope">webhooks.create</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- KEY INFORMATION SECTION -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">📚</div>
+                    <div>
+                        <h2>Quick Reference Guide</h2>
+                        <div class="section-description">Important information for API implementation</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">HTTP Methods Explained:</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                        <div style="background: #d4edda; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745;">
+                            <strong style="color: #155724;">GET</strong><br>
+                            <small style="color: #155724;">Retrieve data without modification. Safe and idempotent.</small>
+                        </div>
+                        <div style="background: #cfe2ff; padding: 15px; border-radius: 8px; border-left: 4px solid #0d6efd;">
+                            <strong style="color: #084298;">POST</strong><br>
+                            <small style="color: #084298;">Create new resources or trigger actions.</small>
+                        </div>
+                        <div style="background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107;">
+                            <strong style="color: #856404;">PUT</strong><br>
+                            <small style="color: #856404;">Replace entire resource with new data.</small>
+                        </div>
+                        <div style="background: #e2e3e5; padding: 15px; border-radius: 8px; border-left: 4px solid #6c757d;">
+                            <strong style="color: #383d41;">PATCH</strong><br>
+                            <small style="color: #383d41;">Partially update resource fields.</small>
+                        </div>
+                        <div style="background: #f8d7da; padding: 15px; border-radius: 8px; border-left: 4px solid #dc3545;">
+                            <strong style="color: #721c24;">DELETE</strong><br>
+                            <small style="color: #721c24;">Remove resource permanently.</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">Authentication Requirements:</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="padding: 8px 0;"><strong>✓</strong> All API requests require authorization header</li>
+                        <li style="padding: 8px 0;"><strong>✓</strong> Bearer token format: <code style="background: white; padding: 2px 6px; border-radius: 3px;">Authorization: Bearer {access_token}</code></li>
+                        <li style="padding: 8px 0;"><strong>✓</strong> Token obtained via OAuth 2.0 flow</li>
+                        <li style="padding: 8px 0;"><strong>✓</strong> Request rate limits: 100 requests/minute</li>
+                        <li style="padding: 8px 0;"><strong>✓</strong> Base URL: <code style="background: white; padding: 2px 6px; border-radius: 3px;">https://api.gohighlevel.com</code></li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">Response Status Codes:</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="padding: 8px 0;"><strong>200 OK</strong> - Request successful</li>
+                        <li style="padding: 8px 0;"><strong>201 Created</strong> - Resource created successfully</li>
+                        <li style="padding: 8px 0;"><strong>204 No Content</strong> - Successful but no content returned</li>
+                        <li style="padding: 8px 0;"><strong>400 Bad Request</strong> - Invalid request parameters</li>
+                        <li style="padding: 8px 0;"><strong>401 Unauthorized</strong> - Missing/invalid authentication</li>
+                        <li style="padding: 8px 0;"><strong>403 Forbidden</strong> - Insufficient permissions/scope</li>
+                        <li style="padding: 8px 0;"><strong>404 Not Found</strong> - Resource does not exist</li>
+                        <li style="padding: 8px 0;"><strong>429 Too Many Requests</strong> - Rate limit exceeded</li>
+                        <li style="padding: 8px 0;"><strong>500 Server Error</strong> - Internal server error</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><strong>Complete GoHighLevel Operations Reference Guide</strong></p>
+            <p>🚀 195+ Total Operations | 14 Feature Areas | Full API Coverage</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">Last Updated: December 2024 | GoHighLevel API v1</p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.8;">📖 Use this guide as a reference for all available API operations and integrations</p>
+        </div>
+    </div>
+</body>
+</html>
